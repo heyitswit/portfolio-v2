@@ -1,6 +1,4 @@
 <script lang="ts">
-	import Nav from '$lib/components/ui/Nav.svelte';
-	import Footer from '$lib/components/ui/Footer.svelte';
 	import Marquee from '$lib/components/home/Marquee.svelte';
 	import Hero from '$lib/components/home/Hero.svelte';
 	import Missions from '$lib/components/home/Missions.svelte';
@@ -56,17 +54,13 @@
 	<link rel="icon" type="image/svg+xml" href="/sparkle.svg" />
 </svelte:head>
 
-<div class="site">
-	<Nav />
-	<Marquee words={marqueeWords} />
-	<main class="wrap">
-		<Hero data={portfolioData} />
-		<Missions missions={portfolioData.experiences} />
-		<Offers services={portfolioData.services} method={portfolioData.method} />
-		<Testimonials testimonials={portfolioData.testimonials} rating={portfolioData.maltRating} />
-		<Tools tools={portfolioData.tools} />
-		<LatestPosts posts={data.latestPosts} />
-		<AboutContact data={portfolioData} />
-	</main>
-	<Footer />
-</div>
+<Marquee words={marqueeWords} />
+<main class="wrap">
+	<Hero data={portfolioData} />
+	<Missions missions={portfolioData.experiences} />
+	<Offers services={portfolioData.services} method={portfolioData.method} />
+	<Testimonials testimonials={portfolioData.testimonials} rating={portfolioData.maltRating} />
+	<Tools tools={portfolioData.tools} />
+	<LatestPosts posts={data.latestPosts} />
+	<AboutContact data={portfolioData} />
+</main>
