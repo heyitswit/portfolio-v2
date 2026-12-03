@@ -1,10 +1,140 @@
+@import '@fontsource/archivo/400.css';
+@import '@fontsource/archivo/500.css';
+@import '@fontsource/archivo/600.css';
+@import '@fontsource/archivo/700.css';
+@import '@fontsource/archivo-black/400.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* Encore utilisée par les anciennes pages du blog, à retirer à l'étape 2 */
 @font-face {
-  font-family: "Playwrite BE WAL";
-  src: url("/Playwrite.woff2") format("woff2"),
-  url("/Playwrite.woff2") format("woff2");
-  font-style: normal;
+	font-family: 'Playwrite BE WAL';
+	src: url('/Playwrite.woff2') format('woff2');
+	font-style: normal;
+}
+
+/* Néo-brutal sombre : le vert pour ce qui est important, le pervenche pour la structure */
+:root {
+	--bg: #17171f;
+	--card: #20202b;
+	--code-bg: #101017;
+	--ink: #eeedf6;
+	--muted: #b7b6c9;
+	--line: #3a3a4a;
+	--neutral: #4a4a5e;
+	--acid: #a9db1c;
+	--on-acid: #12160a;
+	--peri: #8aa3ff;
+	--shadow: #3d4785;
+	--shadow-dark: #0c0c11;
+	--bw: 3px;
+	--sh: 6px;
+	--f-body: 'Archivo', system-ui, sans-serif;
+	--f-display: 'Archivo Black', 'Archivo', sans-serif;
+	--f-mono: 'JetBrains Mono', ui-monospace, monospace;
+	--max: 1040px;
+	--gutter: max(16px, env(safe-area-inset-left, 0px));
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+.site {
+	overflow-x: clip;
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--ink);
+	font-family: var(--f-body);
+	font-size: 17px;
+	line-height: 1.6;
+	color-scheme: dark;
+}
+
+.site :focus-visible {
+	outline: 3px solid var(--acid);
+	outline-offset: 3px;
+}
+
+.wrap {
+	max-width: var(--max);
+	margin: 0 auto;
+	padding-left: var(--gutter);
+	padding-right: max(16px, env(safe-area-inset-right, 0px));
+	box-sizing: content-box;
+}
+
+.box {
+	background: var(--card);
+	border: var(--bw) solid var(--peri);
+	box-shadow: var(--sh) var(--sh) 0 var(--shadow);
+}
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font: 700 1rem var(--f-body);
+	padding: 12px 20px;
+	border: var(--bw) solid var(--peri);
+	background: var(--acid);
+	color: var(--on-acid);
+	box-shadow: var(--sh) var(--sh) 0 var(--shadow);
+	cursor: pointer;
+	transition:
+		transform 0.12s,
+		box-shadow 0.12s;
+}
+.btn.alt {
+	background: var(--card);
+	color: var(--ink);
+}
+.btn.sm {
+	--sh: 4px;
+	padding: 7px 14px;
+	font-size: 0.9rem;
+}
+.btn:hover {
+	transform: translate(-2px, -2px);
+	box-shadow: calc(var(--sh) + 2px) calc(var(--sh) + 2px) 0 var(--shadow);
+}
+.btn:active {
+	transform: translate(var(--sh), var(--sh));
+	box-shadow: 0 0 0 var(--shadow);
+}
+
+.tag {
+	font-family: var(--f-mono);
+	font-size: 0.72rem;
+	padding: 2px 8px;
+	border: 2px solid var(--line);
+	color: var(--muted);
+	white-space: nowrap;
+}
+
+.section-title {
+	font-family: var(--f-display);
+	font-weight: 400;
+	font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+.text-link {
+	font-weight: 700;
+	color: var(--acid);
+	border-bottom: var(--bw) solid var(--acid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+	.btn {
+		transition: none;
+	}
 }
