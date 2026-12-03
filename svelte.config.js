@@ -6,6 +6,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeSlug from 'rehype-slug';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import { rehypeCallouts, rehypeDropH1, rehypeGlossary } from './src/lib/markdown/rehype.ts';
+import { rehypeWikipediaPreviews } from './src/lib/markdown/wikipedia.ts';
 
 const highlighter = await createHighlighter({
 	themes: ['github-dark'],
@@ -58,6 +59,7 @@ const config = {
 				rehypeDropH1,
 				rehypeCallouts,
 				rehypeGlossary,
+				rehypeWikipediaPreviews,
 				rehypeSlug,
 				[
 					rehypeAutolinkHeadings,

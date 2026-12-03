@@ -535,6 +535,52 @@
 		font-family: var(--f-display);
 	}
 
+	.post-body :global(a.wiki) {
+		position: relative;
+	}
+	.post-body :global(.wiki-preview) {
+		position: absolute;
+		left: 0;
+		bottom: calc(100% + 10px);
+		z-index: 5;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		width: min(340px, 80vw);
+		padding: 12px 14px;
+		font-size: 0.85rem;
+		font-weight: 400;
+		font-style: normal;
+		line-height: 1.5;
+		color: var(--muted);
+		background: var(--card);
+		border: 2px solid var(--peri);
+		box-shadow: 4px 4px 0 var(--shadow);
+		visibility: hidden;
+		opacity: 0;
+		pointer-events: none;
+		transition:
+			opacity 0.15s,
+			visibility 0.15s;
+	}
+	.post-body :global(.wiki-preview b) {
+		font-family: var(--f-display);
+		font-weight: 400;
+		color: var(--ink);
+	}
+	.post-body :global(.wiki-source) {
+		font-family: var(--f-mono);
+		font-size: 0.72rem;
+		color: var(--peri);
+	}
+	@media (hover: hover) {
+		.post-body :global(a.wiki:hover .wiki-preview),
+		.post-body :global(a.wiki:focus-visible .wiki-preview) {
+			visibility: visible;
+			opacity: 1;
+			transition-delay: 0.35s;
+		}
+	}
 	.post-body :global(.term) {
 		position: relative;
 		text-decoration: underline dotted var(--peri) 2px;
@@ -625,7 +671,8 @@
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.post-body :global(img),
-		.post-body :global(.term-def) {
+		.post-body :global(.term-def),
+		.post-body :global(.wiki-preview) {
 			transition: none;
 		}
 	}
