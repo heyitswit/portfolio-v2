@@ -88,6 +88,37 @@ export async function getPostMeta(slug: string, lang: Lang) {
 	return { post, headings: extractHeadings(html) };
 }
 
+const RAW: Record<string, string> = import.meta.glob('/src/posts/*/*.md', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+
+/** Plain markdown version of a post, for AI assistants and the "copy as markdown" button. */
+export function getMarkdown(slug: string, lang: Lang): string | null {
+	const mod = MODULES[lang][pathOf(slug, lang)];
+	const raw = RAW[pathOf(slug, lang)];
+	if (!mod?.metadata?.published || raw === undefined) return null;
+
+	const { title, description, date, glossary } = mod.metadata;
+	const url = `https://lycia.dev/${lang}/blog/${slug}`;
+	const interactive = lang === 'fr' ? `*Démo interactive disponible sur ${url}*` : `*Interactive demo available at ${url}*`;
+	const body = raw
+		.replace(/^---[\s\S]*?\n---\n/, '')
+		.replace(/<script[\s\S]*?<\/script>\s*/g, '')
+		.replace(/<[A-Z][\w.]*[^>]*\/>/g, interactive)
+		.replace(/^# .*\n+/m, '')
+		.replace(/\]\(\//g, '](https://lycia.dev/')
+		.trim();
+
+	const lines = [`# ${plainTitle(title)}`, '', `> ${description}`, '', `${lang === 'fr' ? 'Par' : 'By'} Lycia Dufour, ${date}. ${url}`, '', body];
+	if (glossary && Object.keys(glossary).length) {
+		lines.push('', lang === 'fr' ? '## Glossaire' : '## Glossary', '');
+		for (const [term, def] of Object.entries(glossary)) lines.push(`- **${term}** : ${def}`);
+	}
+	return lines.join('\n') + '\n';
+}
+
 export function allPostEntries() {
 	return SUPPORTED_LANGS.flatMap((lang) =>
 		Object.entries(MODULES[lang])

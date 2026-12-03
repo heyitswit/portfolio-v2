@@ -4,6 +4,7 @@
 	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
 	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 	import Link from '@lucide/svelte/icons/link';
+	import FileText from '@lucide/svelte/icons/file-text';
 	import Check from '@lucide/svelte/icons/check';
 	import Sparkle from '$lib/components/ui/Sparkle.svelte';
 	import SvelteSeo from 'svelte-seo';
@@ -25,7 +26,7 @@
 
 	let comfort: Comfort = $state({ size: 'm', space: 'normal', contrast: 'normal' });
 	let body: HTMLElement;
-	let linkCopied = $state(false);
+	let copied = $state<'link' | 'markdown' | null>(null);
 
 	async function copy(textToCopy: string) {
 		try {
@@ -36,9 +37,12 @@
 		}
 	}
 
-	async function copyLink() {
-		linkCopied = await copy(url);
-		setTimeout(() => (linkCopied = false), 1800);
+	async function copyAs(kind: 'link' | 'markdown') {
+		const text = kind === 'link' ? url : await (await fetch(`/${data.lang}/blog/${post.slug}.md`)).text();
+		if (await copy(text)) {
+			copied = kind;
+			setTimeout(() => (copied = null), 1800);
+		}
 	}
 
 	const copyLabel = $derived(fr ? 'Copier' : 'Copy');
@@ -102,6 +106,7 @@
 	<meta name="twitter:label1" content={fr ? 'Temps de lecture' : 'Reading time'} />
 	<meta name="twitter:data1" content="{post.readingTime} min" />
 	<link rel="alternate" hreflang={data.lang} href={url} />
+	<link rel="alternate" type="text/markdown" href="/{data.lang}/blog/{post.slug}.md" />
 	{#if data.hasTranslation}
 		<link rel="alternate" hreflang={otherLang} href="{BASE_URL}/{otherLang}/blog/{post.slug}" />
 	{/if}
@@ -172,9 +177,13 @@
 
 			<footer class="end">
 				<div class="share">
-					<button type="button" class="btn alt sm" onclick={copyLink}>
-						{#if linkCopied}<Check size={16} strokeWidth={2.5} />{:else}<Link size={16} strokeWidth={2.5} />{/if}
-						{linkCopied ? (fr ? 'Lien copié' : 'Link copied') : fr ? 'Copier le lien' : 'Copy link'}
+					<button type="button" class="btn alt sm" onclick={() => copyAs('link')}>
+						{#if copied === 'link'}<Check size={16} strokeWidth={2.5} />{:else}<Link size={16} strokeWidth={2.5} />{/if}
+						{copied === 'link' ? (fr ? 'Lien copié' : 'Link copied') : fr ? 'Copier le lien' : 'Copy link'}
+					</button>
+					<button type="button" class="btn alt sm" onclick={() => copyAs('markdown')}>
+						{#if copied === 'markdown'}<Check size={16} strokeWidth={2.5} />{:else}<FileText size={16} strokeWidth={2.5} />{/if}
+						{copied === 'markdown' ? (fr ? 'Markdown copié' : 'Markdown copied') : fr ? 'Copier en markdown' : 'Copy as markdown'}
 					</button>
 				</div>
 
@@ -563,6 +572,11 @@
 		gap: 26px;
 		max-width: 68ch;
 		margin-top: 48px;
+	}
+	.share {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 14px;
 	}
 	.cta {
 		display: flex;
