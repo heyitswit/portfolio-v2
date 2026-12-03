@@ -25,10 +25,19 @@
 	{title}
 	{description}
 	canonical={url}
-	openGraph={{ title, description, url, type: 'website', site_name: 'Lycia Dufour' }}
+	openGraph={{
+		title,
+		description,
+		url,
+		type: 'website',
+		site_name: 'Lycia Dufour',
+		images: [{ url: 'https://lycia.dev/og/home.png', width: 1200, height: 630 }]
+	}}
+	twitter={{ card: 'summary_large_image', title, description, image: 'https://lycia.dev/og/home.png' }}
 />
 
 <svelte:head>
+	<meta property="og:image" content="https://lycia.dev/og/home.png" />
 	<link rel="alternate" hreflang="fr" href="https://lycia.dev/fr/blog" />
 	<link rel="alternate" hreflang="en" href="https://lycia.dev/en/blog" />
 	<link rel="alternate" type="application/rss+xml" title={title} href="/{data.lang}/blog/rss.xml" />

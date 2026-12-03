@@ -33,10 +33,10 @@
 		description,
 		url: 'https://lycia.dev',
 		type: 'website',
-		images: [{ url: 'https://lycia.dev/og.png', alt: 'Lycia Dufour, développeuse fullstack' }],
+		images: [{ url: 'https://lycia.dev/og/home.png', alt: 'Lycia Dufour, développeuse fullstack' }],
 		site_name: 'Lycia Dufour'
 	}}
-	twitter={{ card: 'summary_large_image', title, description, image: 'https://lycia.dev/og.png' }}
+	twitter={{ card: 'summary_large_image', title, description, image: 'https://lycia.dev/og/home.png' }}
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'Person',
@@ -44,12 +44,13 @@
 		url: 'https://lycia.dev',
 		jobTitle: 'Développeuse fullstack freelance',
 		address: { '@type': 'PostalAddress', addressLocality: 'Lille', addressCountry: 'FR' },
-		image: 'https://lycia.dev/og.png',
+		image: 'https://lycia.dev/og/home.png',
 		sameAs: portfolioData.links.map((l) => l.href)
 	}}
 />
 
 <svelte:head>
+	<meta property="og:image" content="https://lycia.dev/og/home.png" />
 	<meta name="author" content="Lycia Dufour" />
 	<link rel="icon" type="image/svg+xml" href="/sparkle.svg" />
 </svelte:head>

@@ -23,6 +23,7 @@
 	const url = $derived(`${BASE_URL}/${data.lang}/blog/${post.slug}`);
 	const otherLang = $derived(fr ? 'en' : 'fr');
 	const titleParts = $derived(post.title.split('`'));
+	const ogImage = $derived(`${BASE_URL}/og/${data.lang}/${post.slug}.png`);
 
 	let comfort: Comfort = $state({ size: 'm', space: 'normal', contrast: 'normal' });
 	let body: HTMLElement;
@@ -79,7 +80,7 @@
 		description: post.description,
 		url,
 		type: 'article',
-		images: post.image ? [{ url: `${BASE_URL}${post.image}`, alt: plainTitle(post.title) }] : [],
+		images: [{ url: ogImage, width: 1200, height: 630, alt: plainTitle(post.title) }],
 		site_name: 'Lycia Dufour',
 		article: { published_time: post.date, author: ['Lycia Dufour'], tag: post.tags }
 	}}
@@ -87,7 +88,7 @@
 		card: 'summary_large_image',
 		title: plainTitle(post.title),
 		description: post.description,
-		image: post.image ? `${BASE_URL}${post.image}` : `${BASE_URL}/og.png`
+		image: ogImage
 	}}
 	jsonLd={{
 		'@context': 'https://schema.org',
@@ -98,11 +99,12 @@
 		datePublished: post.date,
 		inLanguage: data.lang,
 		keywords: post.tags.join(', '),
-		...(post.image ? { image: `${BASE_URL}${post.image}` } : {})
+		image: ogImage
 	}}
 />
 
 <svelte:head>
+	<meta property="og:image" content={ogImage} />
 	<meta name="twitter:label1" content={fr ? 'Temps de lecture' : 'Reading time'} />
 	<meta name="twitter:data1" content="{post.readingTime} min" />
 	<link rel="alternate" hreflang={data.lang} href={url} />
