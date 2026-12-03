@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { portfolioData } from '$lib/stores/portfolio';
 	import Sparkle from './Sparkle.svelte';
 
-	const onBlog = $derived($page.url.pathname.includes('/blog'));
+	const onBlog = $derived(page.url.pathname.includes('/blog'));
 </script>
 
 <header class="wrap">
