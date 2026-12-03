@@ -8,7 +8,7 @@
 	<h2 class="section-title">Mes missions récentes</h2>
 	<div class="grid">
 		{#each missions as m}
-			<article class="card">
+			<article class="card" id="mission-{m.id}">
 				<div class="top">
 					<h3>{m.title}{#if m.place}<span>{m.place}</span>{/if}</h3>
 					<span class="tag">{m.tag}</span>
@@ -37,6 +37,7 @@
 		gap: 22px;
 	}
 	.card {
+		scroll-margin-top: 20px;
 		display: flex;
 		flex-direction: column;
 		gap: 10px;

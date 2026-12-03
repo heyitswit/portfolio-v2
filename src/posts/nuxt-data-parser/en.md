@@ -5,7 +5,22 @@ date: "2025-10-14"
 published: true
 tags: ["reverse-engineering", "Nuxt", "JavaScript", "TypeScript", "SSR", "devalue"]
 image: "/blog-images/nuxt-parser/screenshot-devtools.png"
+demo: true
+writtenWith: "Nuxt 3"
+summary:
+  - "Nuxt stores the page state in a flat array where every value points to another one by its index."
+  - "Reading it takes a recursive resolver that handles circular references and tagged types."
+  - "I turned it into a zero-dependency library: nuxt-data-parser."
+glossary:
+  SSR: "Server-side rendering: the server sends a fully built HTML page instead of building it in the browser."
+  payload: "The data shipped with the page, here the application state serialized into the HTML."
+  MCP: "Model Context Protocol: a standard that lets an AI assistant use external tools and data sources."
+  Pinia: "Vue's official library for shared application state."
 ---
+
+<script>
+	import NuxtDecoder from './NuxtDecoder.svelte';
+</script>
 
 # `__NUXT_DATA__`: reverse engineering Nuxt 3's serialization format
 
@@ -159,6 +174,14 @@ default:
 ```
 
 This is what makes the parser generic: it works on any Nuxt app, even without knowing its domain-specific types.
+
+---
+
+## Try the decoder
+
+Edit the payload and the decoded result updates live. This decoder handles indices, tagged types like `Ref` or `Date`, negative values and circular references.
+
+<NuxtDecoder lang="en" />
 
 ---
 

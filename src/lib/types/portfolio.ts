@@ -10,6 +10,7 @@ interface Testimonial {
 }
 
 interface Experience {
+    id: string;
     title: string;
     place?: string;
     period: string;

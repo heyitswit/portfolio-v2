@@ -17,6 +17,7 @@ export const portfolioData: PortfolioData = {
 	maltUrl: 'https://www.malt.fr/profile/lyciadufour',
 	experiences: [
 		{
+			id: 'inserm',
 			title: 'INSERM',
 			tag: 'santé',
 			period: 'mars – mai 2026',
@@ -24,6 +25,7 @@ export const portfolioData: PortfolioData = {
 				"Outils de collecte de données pour une étude clinique. J'ai fait évoluer le pipeline qui extrait les réponses des participants et maintenu le questionnaire interactif en production, sans régression sur des données de santé."
 		},
 		{
+			id: 'arobace',
 			title: 'AROBACE',
 			tag: 'banque',
 			place: 'Lille',
@@ -32,6 +34,7 @@ export const portfolioData: PortfolioData = {
 				"Formulaires pour la banque et extracteur de données pour la santé. J'ai repris le code d'un autre développeur, corrigé l'extracteur et proposé une architecture plus facile à maintenir."
 		},
 		{
+			id: 'meaty-sa',
 			title: 'Meaty SA',
 			tag: 'e-commerce',
 			place: 'Genève',
@@ -40,6 +43,7 @@ export const portfolioData: PortfolioData = {
 				"Plateforme e-commerce B2B en SvelteKit. J'ai migré tout le code vers Svelte 5 et refait le design system interne. La boutique a continué à prendre des commandes pendant toute la migration."
 		},
 		{
+			id: 'seektrace',
 			title: 'SeekTrace',
 			tag: 'OSINT',
 			period: 'déc. 2024 – mars 2025',
@@ -47,6 +51,7 @@ export const portfolioData: PortfolioData = {
 				"Plateforme d'enquête en sources ouvertes (OSINT), conçue de zéro. Interface en SvelteKit, API en NestJS, exports en PDF, CSV et Markdown. Les données sensibles sont chiffrées."
 		},
 		{
+			id: 'anhost',
 			title: 'Anhost',
 			tag: 'jeux vidéo',
 			period: 'juin 2023 – déc. 2024',
@@ -54,6 +59,7 @@ export const portfolioData: PortfolioData = {
 				"Site d'un hébergeur de serveurs de jeux. Il est relié à l'API Proxmox et affiche l'état des serveurs en temps réel."
 		},
 		{
+			id: 'projets-perso',
 			title: 'Projets personnels',
 			tag: '2026',
 			period: 'juin – nov. 2026',

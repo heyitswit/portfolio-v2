@@ -10,14 +10,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Encore utilisée par les anciennes pages du blog, à retirer à l'étape 2 */
 @font-face {
 	font-family: 'Playwrite BE WAL';
 	src: url('/Playwrite.woff2') format('woff2');
 	font-style: normal;
 }
 
-/* Néo-brutal sombre : le vert pour ce qui est important, le pervenche pour la structure */
 :root {
 	--bg: #17171f;
 	--card: #20202b;
