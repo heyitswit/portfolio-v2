@@ -87,3 +87,11 @@ export async function getPostMeta(slug: string, lang: Lang) {
 	};
 	return { post, headings: extractHeadings(html) };
 }
+
+export function allPostEntries() {
+	return SUPPORTED_LANGS.flatMap((lang) =>
+		Object.entries(MODULES[lang])
+			.filter(([, mod]) => mod.metadata?.published)
+			.map(([path]) => ({ lang, slug: slugOf(path) }))
+	);
+}

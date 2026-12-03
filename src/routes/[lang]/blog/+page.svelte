@@ -3,7 +3,7 @@
 	import SvelteSeo from 'svelte-seo';
 	import PostCard from '$lib/components/blog/PostCard.svelte';
 	import Rss from '@lucide/svelte/icons/rss';
-	import ArrowLeft from '@lucide/svelte/icons/arrow-left';
+	import ChevronDown from '@lucide/svelte/icons/chevron-down';
 
 	let { data }: { data: PageData } = $props();
 
@@ -15,8 +15,10 @@
 			? "Articles longs quand je démonte un outil ou un format, notes courtes sur ce que j'apprends en mission."
 			: 'Long-form articles where I take apart a tool or a format.'
 	);
-	const showArticles = $derived(data.showAll !== 'notes');
-	const showNotes = $derived(data.showAll !== 'articles' && data.notes.length > 0);
+	const LIMIT = { articles: 4, notes: 6 };
+	let expanded = $state({ articles: false, notes: false });
+	const articles = $derived(expanded.articles ? data.articles : data.articles.slice(0, LIMIT.articles));
+	const notes = $derived(expanded.notes ? data.notes : data.notes.slice(0, LIMIT.notes));
 </script>
 
 <SvelteSeo
@@ -47,47 +49,47 @@
 		</div>
 	</header>
 
-	{#if data.showAll}
-		<a class="back" href="/{data.lang}/blog"><ArrowLeft size={16} strokeWidth={2.5} />{fr ? 'Tout le blog' : 'Whole blog'}</a>
-	{:else if showNotes}
+	{#if data.notes.length}
 		<nav class="jump" aria-label="Sections">
-			<a href="#articles">Articles <span>{data.totals.articles}</span></a>
-			<a href="#notes">Notes <span>{data.totals.notes}</span></a>
+			<a href="#articles">Articles <span>{data.articles.length}</span></a>
+			<a href="#notes">Notes <span>{data.notes.length}</span></a>
 		</nav>
 	{/if}
 
-	{#if showArticles}
-		<section id="articles">
-			<div class="sec-h">
-				<h2 class="section-title">Articles</h2>
-				<span>{fr ? 'Analyses longues, en français et en anglais' : 'In-depth write-ups'}</span>
-			</div>
-			<div class="grid two">
-				{#each data.articles as post (post.slug)}
-					<PostCard {post} lang={data.lang} />
-				{/each}
-			</div>
-			{#if !data.showAll && data.totals.articles > data.articles.length}
-				<a class="text-link more" href="?tout=articles">
-					{fr ? 'Tous les articles' : 'All articles'} ({data.totals.articles})
-				</a>
-			{/if}
-		</section>
-	{/if}
+	<section id="articles">
+		<div class="sec-h">
+			<h2 class="section-title">Articles</h2>
+			<span>{fr ? 'Analyses longues, en français et en anglais' : 'In-depth write-ups'}</span>
+		</div>
+		<div class="grid two">
+			{#each articles as post (post.slug)}
+				<PostCard {post} lang={data.lang} />
+			{/each}
+		</div>
+		{#if !expanded.articles && data.articles.length > LIMIT.articles}
+			<button class="more" type="button" onclick={() => (expanded.articles = true)}>
+				<ChevronDown size={16} strokeWidth={2.5} />
+				{fr ? 'Tous les articles' : 'All articles'} ({data.articles.length})
+			</button>
+		{/if}
+	</section>
 
-	{#if showNotes}
+	{#if data.notes.length}
 		<section id="notes">
 			<div class="sec-h">
 				<h2 class="section-title">Notes</h2>
 				<span>Courtes, en français</span>
 			</div>
 			<div class="grid three">
-				{#each data.notes as post (post.slug)}
+				{#each notes as post (post.slug)}
 					<PostCard {post} lang={data.lang} />
 				{/each}
 			</div>
-			{#if !data.showAll && data.totals.notes > data.notes.length}
-				<a class="text-link more" href="?tout=notes">Toutes les notes ({data.totals.notes})</a>
+			{#if !expanded.notes && data.notes.length > LIMIT.notes}
+				<button class="more" type="button" onclick={() => (expanded.notes = true)}>
+					<ChevronDown size={16} strokeWidth={2.5} />
+					Toutes les notes ({data.notes.length})
+				</button>
 			{/if}
 		</section>
 	{/if}
@@ -138,7 +140,7 @@
 		margin-bottom: 36px;
 	}
 	.jump a,
-	.back {
+	.more {
 		padding: 6px 14px;
 		font-weight: 600;
 		font-size: 0.9rem;
@@ -146,7 +148,7 @@
 		border: 2px solid var(--line);
 	}
 	.jump a:hover,
-	.back:hover {
+	.more:hover {
 		color: var(--acid);
 		border-color: var(--acid);
 	}
@@ -159,12 +161,6 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 6px;
-	}
-	.back {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		margin-bottom: 36px;
 	}
 	section {
 		display: flex;
@@ -198,7 +194,12 @@
 		gap: 20px;
 	}
 	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
 		align-self: flex-start;
+		background: transparent;
+		cursor: pointer;
 	}
 	@media (max-width: 900px) {
 		.three {

@@ -1,0 +1,2 @@
+/blog         /fr/blog         301
+/blog/*       /fr/blog/:splat  301

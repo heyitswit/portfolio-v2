@@ -1,7 +1,9 @@
 import { error } from '@sveltejs/kit';
-import type { PageServerLoad } from './$types';
-import { getAllPosts, getPostMeta, postExists, SUPPORTED_LANGS, type Lang } from '$lib/utils/blog';
+import type { EntryGenerator, PageServerLoad } from './$types';
+import { allPostEntries, getAllPosts, getPostMeta, postExists, SUPPORTED_LANGS, type Lang } from '$lib/utils/blog';
 import { portfolioData } from '$lib/stores/portfolio';
+
+export const entries: EntryGenerator = allPostEntries;
 
 export const load: PageServerLoad = async ({ params }) => {
 	const lang = params.lang as Lang;

@@ -1,23 +1,17 @@
 import { error } from '@sveltejs/kit';
-import type { PageServerLoad } from './$types';
+import type { EntryGenerator, PageServerLoad } from './$types';
 import { getAllPosts, SUPPORTED_LANGS, type Lang } from '$lib/utils/blog';
 
-const LIMITS = { article: 4, note: 6 };
+export const entries: EntryGenerator = () => SUPPORTED_LANGS.map((lang) => ({ lang }));
 
-export const load: PageServerLoad = async ({ params, url }) => {
+export const load: PageServerLoad = async ({ params }) => {
 	const lang = params.lang as Lang;
 	if (!SUPPORTED_LANGS.includes(lang)) throw error(404);
 
-	const all = url.searchParams.get('tout');
 	const posts = await getAllPosts(lang);
-	const articles = posts.filter((p) => p.kind === 'article');
-	const notes = lang === 'fr' ? posts.filter((p) => p.kind === 'note') : [];
-
 	return {
 		lang,
-		showAll: all === 'articles' || all === 'notes' ? all : null,
-		articles: all === 'articles' ? articles : articles.slice(0, LIMITS.article),
-		notes: all === 'notes' ? notes : notes.slice(0, LIMITS.note),
-		totals: { articles: articles.length, notes: notes.length }
+		articles: posts.filter((p) => p.kind === 'article'),
+		notes: lang === 'fr' ? posts.filter((p) => p.kind === 'note') : []
 	};
 };

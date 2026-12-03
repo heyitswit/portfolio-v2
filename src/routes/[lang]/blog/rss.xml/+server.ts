@@ -1,6 +1,9 @@
 import { error } from '@sveltejs/kit';
-import type { RequestHandler } from './$types';
+import type { EntryGenerator, RequestHandler } from './$types';
 import { getAllPosts, plainTitle, SUPPORTED_LANGS, type Lang } from '$lib/utils/blog';
+
+export const prerender = true;
+export const entries: EntryGenerator = () => SUPPORTED_LANGS.map((lang) => ({ lang }));
 
 const BASE_URL = 'https://lycia.dev';
 
