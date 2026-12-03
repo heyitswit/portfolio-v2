@@ -2,144 +2,112 @@ import type { PortfolioData } from '$lib/types/portfolio';
 
 export const portfolioData: PortfolioData = {
 	name: 'Lycia Dufour',
-	title: 'Développeuse',
+	title: 'Développeuse fullstack freelance',
 	location: 'Lille, France',
+	tagline:
+		"Je reprends des plateformes web déjà en production et je les fais évoluer sans les arrêter. Je construis aussi des applications complètes à partir de zéro, en SvelteKit, Next.js et Node.js.",
+	availability: 'Disponible à temps plein',
+	workMode: 'en télétravail',
+	responseTime: 'moins de 2 h',
+	maltRating: '5 sur 5',
+	freelanceSince: '2023',
+	email: 'lycia.dufour@gmail.com',
 	about:
-		"Je suis une développeuse web fullstack. Je suis une personne qui aime et est passionnée par la beauté, c'est pourquoi mes travaux sont réalisés aussi soigneusement que possible.",
-	education: [
-		{
-			period: '2024 - 2025',
-			description: 'BTS SIO SLAM'
-		},
-		{
-			period: '2020 - 2023',
-			description: 'STI2D opt. SIN (Systèmes d\'Information et Numérique)'
-		},
-	],
-	certifications: [
-		'Baccaulauréat STI2D opt. SIN',
-	],
-	languages: [
-		'Français (Natif)', 
-		'Anglais (B2)', 
-		'Espagnol (C2)'
-	],
+		"J'habite à Lille et je travaille à distance. Je suis freelance depuis 2023, après un BTS SIO option développement. Je travaille surtout avec des PME et des indépendants. Je parle français, et je lis et j'écris l'anglais technique.",
+	maltUrl: 'https://www.malt.fr/profile/lyciadufour',
 	experiences: [
 		{
-			title: 'Développeuse Web Freelance',
-			period: '2023 - Maintenant',
+			title: 'INSERM',
+			tag: 'santé',
+			period: 'mars – mai 2026',
 			description:
-				"Je travaille comme freelance pour divers projets, notamment dans la conception d'applications web fullstack avec des technologies modernes"
+				"Outils de collecte de données pour une étude clinique. J'ai fait évoluer le pipeline qui extrait les réponses des participants et maintenu le questionnaire interactif en production, sans régression sur des données de santé."
 		},
 		{
-			title: 'Projet MediaTek86',
-			period: 'CNED - 1ere année de BTS SIO SLAM',
+			title: 'AROBACE',
+			tag: 'banque',
+			place: 'Lille',
+			period: 'mars 2026',
 			description:
-				"Conception d'une application de bureau pour la gestion du personnel et des absences, utilisant C#, WPF. L'application est conçue pour le réseau Mediatek86, fédérant les médiathèques de Vienne.",
-				link: "https://github.com/Gradleless/mediatek86"
+				"Formulaires pour la banque et extracteur de données pour la santé. J'ai repris le code d'un autre développeur, corrigé l'extracteur et proposé une architecture plus facile à maintenir."
 		},
 		{
-			title: 'Vitalliance',
-			period: 'France',
+			title: 'Meaty SA',
+			tag: 'e-commerce',
+			place: 'Genève',
+			period: 'sept. 2025 – févr. 2026',
 			description:
-				"Conception d'une application pour les auxiliaires de vie en utilisant Wails.js, React, et Tailwindcss. Interaction avec l'API de Vitalliance."
+				"Plateforme e-commerce B2B en SvelteKit. J'ai migré tout le code vers Svelte 5 et refait le design system interne. La boutique a continué à prendre des commandes pendant toute la migration."
+		},
+		{
+			title: 'SeekTrace',
+			tag: 'OSINT',
+			period: 'déc. 2024 – mars 2025',
+			description:
+				"Plateforme d'enquête en sources ouvertes (OSINT), conçue de zéro. Interface en SvelteKit, API en NestJS, exports en PDF, CSV et Markdown. Les données sensibles sont chiffrées."
 		},
 		{
 			title: 'Anhost',
-			period: 'France',
+			tag: 'jeux vidéo',
+			period: 'juin 2023 – déc. 2024',
 			description:
-				"Conception d'une application hébergeur basée sur Svelte(kit) et Tailwindcss, avec intégration de bases de données PostgreSQL et Prisma, et utilisation de Golang pour une partie du backend."
+				"Site d'un hébergeur de serveurs de jeux. Il est relié à l'API Proxmox et affiche l'état des serveurs en temps réel."
+		},
+		{
+			title: 'Projets personnels',
+			tag: '2026',
+			period: 'juin – nov. 2026',
+			description:
+				"Fenêtre, un outil de prise de rendez-vous synchronisé avec Google Agenda, écrit en Go et déployé avec Docker. Une plateforme de veille qui rassemble des informations de plusieurs sources et les résume avec des modèles d'IA.",
+			link: 'https://fenetre.lycia.dev'
 		}
 	],
-	interests: ['Web3', 'Écriture', 'Musique', 'Littérature', 'FL Studio'],
-	technologies: [
+	services: [
 		{
-			src: 'svelte',
-			alt: 'Svelte',
-			href: 'https://svelte.dev'
+			title: 'Faire évoluer une plateforme existante',
+			description:
+				'Votre site ou votre application tourne déjà et doit changer. Migration, refonte ou nouvelles fonctionnalités, je livre par étapes sans couper le service.'
 		},
 		{
-			src: 'tailwindcss',
-			alt: 'Tailwind CSS',
-			href: 'https://tailwindcss.com'
+			title: 'Construire une application de zéro',
+			description:
+				"Boutique en ligne, SaaS, MVP ou outil interne. Je m'occupe de la conception, du code et de la mise en ligne."
 		},
 		{
-			src: 'postgresql',
-			alt: 'PostgreSQL',
-			href: 'https://www.postgresql.org'
-		},
-		{
-			src: 'typescriptlang',
-			alt: 'TypeScript',
-			href: 'https://www.typescriptlang.org'
-		},
-		{
-			src: 'reactjs',
-			alt: 'Node',
-			href: 'https://reactjs.org'
-		},
-		{
-			src: 'nextjs',
-			alt: 'Next.js',
-			href: 'https://nextjs.org'
-		},
-		{
-			src: 'nodejs',
-			alt: 'Nodejs',
-			href: 'https://nodejs.org'
-		},
-		{
-			src: "go",
-			alt: "Golang",
-			href: "https://golang.org"
-		},
-		{
-			src: 'vercel',
-			alt: 'Vercel',
-			href: 'https://vercel.com'
-		},
-		{
-			src: 'mongodb',
-			alt: 'MongoDB',
-			href: 'https://www.mongodb.com'
-		},
-		{
-			src: 'prisma',
-			alt: 'Prisma',
-			href: 'https://www.prisma.io'
-		},
-		{
-			src: "wails",
-			alt: "Wails",
-			href: "https://wails.io"
-		},
-		{
-			src: 'docker',
-			alt: 'Docker',
-			href: 'https://www.docker.com'
-		},
-		{
-			src: 'github',
-			alt: 'GitHub',
-			href: 'https://github.com'
-		},
-		{
-			src: 'gitlab',
-			alt: 'GitLab',
-			href: 'https://gitlab.com'
-		},
+			title: 'Créer des outils métier',
+			description:
+				"Formulaires, extraction de données, connexion entre vos logiciels par leurs API. J'ai déjà travaillé sur des données de santé et des données bancaires."
+		}
 	],
-	contact: [
+	method: [
+		"J'écris en TypeScript strict.",
+		'Je documente le code et je le fais relire.',
+		"Je livre par petites étapes plutôt qu'en une seule bascule.",
+		"Je vous préviens dès qu'un délai ou un risque change."
+	],
+	testimonials: [
 		{
-			href: 'mailto:lycia.dufour@gmail.com',
-			icon: 'IconMailForward',
-			text: 'lycia.dufour@gmail.com'
+			quote:
+				"Lycia a fait preuve d'un grand professionnalisme tout au long de la mission. Elle a su reprendre au pied levé le travail d'un autre développeur, se l'approprier efficacement et intervenir sur des corrections complexes avec sérieux et méthode.",
+			author: 'Elodie Butler',
+			role: 'cheffe de projet chez AROBACE'
 		},
 		{
-			href: 'https://fr.linkedin.com/in/lycia-dufour-3ab8302b3',
-			icon: 'IconBrandLinkedin',
-			text: 'Lycia Dufour'
-		},
-		{ href: 'https://github.com/heyitswit', icon: 'IconBrandGithub', text: 'Gradleless' }
+			quote:
+				'La prestation de Lycia fut de grande qualité. Compétente et réactive, Lycia a mené à bien ce projet de manière très professionnelle, sans perte de temps.',
+			author: 'Client Malt',
+			role: 'septembre 2025'
+		}
+	],
+	tools: [
+		{ label: 'Interfaces', items: ['Svelte', 'SvelteKit', 'React', 'Next.js'] },
+		{ label: 'Serveur', items: ['Node.js', 'NestJS', 'Go'] },
+		{ label: 'Données', items: ['PostgreSQL', 'MySQL', 'Prisma', 'Drizzle'] },
+		{ label: 'Déploiement', items: ['Docker', 'Vercel'] }
+	],
+	links: [
+		{ label: 'GitHub', href: 'https://github.com/heyitswit' },
+		{ label: 'LinkedIn', href: 'https://fr.linkedin.com/in/lycia-dufour-3ab8302b3' },
+		{ label: 'Malt', href: 'https://www.malt.fr/profile/lyciadufour' }
 	]
 };
