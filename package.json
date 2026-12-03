@@ -13,20 +13,16 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-auto": "^3.0.0",
-    "@sveltejs/kit": "2.70.4",
+    "@sveltejs/kit": "^2.70.4",
     "@sveltejs/vite-plugin-svelte": "^4",
-    "autoprefixer": "^10.4.20",
     "mdsvex": "^0.12.6",
-    "postcss": "^8.4.47",
     "prettier": "^3.1.1",
     "prettier-plugin-svelte": "^3.1.2",
     "rehype-autolink-headings": "^7.1.0",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
-    "remark-reading-time": "^2.0.2",
     "svelte": "^5",
     "svelte-check": "^4",
-    "tailwindcss": "^3.4.11",
     "typescript": "^5.0.0",
     "vite": "^5.0.3"
   },
@@ -37,13 +33,9 @@
     "@fontsource/jetbrains-mono": "^5.3.0",
     "@lucide/svelte": "^1.87.0",
     "@sveltejs/enhanced-img": "^0.3.8",
-    "@tabler/icons-svelte": "^3.17.0",
-    "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^24.2.0",
     "medium-zoom": "^1.1.0",
     "shiki": "^3.9.2",
-    "svelte-seo": "^2.0.0",
-    "svelte-sonner": "^0.3.28",
-    "zod": "^3.23.8"
+    "svelte-seo": "^2.0.0"
   }
 }
