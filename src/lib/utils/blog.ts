@@ -1,103 +1,128 @@
-import type { BlogPost, BlogPostWithContent } from '$lib/types/blog';
+import type { BlogMetadata, BlogPost, Heading } from '$lib/types/blog';
 
 export type Lang = 'fr' | 'en';
 export const SUPPORTED_LANGS: Lang[] = ['fr', 'en'];
 
 export function formatDate(date: string, lang: Lang = 'fr'): string {
-	const locale = lang === 'fr' ? 'fr-FR' : 'en-US';
-	return new Date(date).toLocaleDateString(locale, {
+	return new Date(date).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
 		year: 'numeric',
 		month: 'long',
 		day: 'numeric'
 	});
 }
 
-export function calculateReadingTime(content: string): number {
-	const wordCount = content.replace(/<[^>]*>/g, '').split(/\s+/).length;
-	return Math.ceil(wordCount / 200);
+export function formatMonth(date: string, lang: Lang = 'fr'): string {
+	return new Date(date).toLocaleDateString(lang === 'fr' ? 'fr-FR' : 'en-US', {
+		year: 'numeric',
+		month: 'short'
+	});
 }
 
-const FR_MODULES = import.meta.glob('/src/posts/fr/*.md', { eager: true });
-const EN_MODULES = import.meta.glob('/src/posts/en/*.md', { eager: true });
-const POST_MODULES: Record<Lang, Record<string, unknown>> = { fr: FR_MODULES, en: EN_MODULES };
+export const plainTitle = (title: string) => title.replace(/`/g, '');
 
-// TODO: Better reading time calculation
-export async function getAllPosts(lang: Lang = 'fr'): Promise<BlogPost[]> {
-	const modules = POST_MODULES[lang];
-	const posts: BlogPost[] = [];
+type PostModule = { default: unknown; metadata: BlogMetadata };
 
-	for (const [path, module] of Object.entries(modules)) {
-		const slug = path.split('/').pop()?.replace('.md', '') || '';
-		const mod = module as any;
+const MODULES: Record<Lang, Record<string, PostModule>> = {
+	fr: import.meta.glob('/src/posts/*/fr.md', { eager: true }),
+	en: import.meta.glob('/src/posts/*/en.md', { eager: true })
+};
 
-		if (mod.metadata?.published) {
-			let readingTime = 1;
-			try {
-				const { render } = await import('svelte/server');
-				const Component = mod.default;
-				const result = render(Component);
-				readingTime = calculateReadingTime(result.body);
-			} catch {
-				readingTime = 1;
-			}
+const pathOf = (slug: string, lang: Lang) => `/src/posts/${slug}/${lang}.md`;
+const slugOf = (path: string) => path.split('/').at(-2)!;
 
-			posts.push({ slug, ...mod.metadata, readingTime });
-		}
+async function render(mod: PostModule): Promise<string> {
+	const { render } = await import('svelte/server');
+	try {
+		return render(mod.default as any).body;
+	} catch {
+		return '';
 	}
+}
 
+export function readingTime(html: string): number {
+	const words = html.replace(/<pre[\s\S]*?<\/pre>/g, ' ').replace(/<[^>]*>/g, ' ').split(/\s+/).filter(Boolean);
+	return Math.max(1, Math.round(words.length / 220));
+}
+
+export function extractHeadings(html: string): Heading[] {
+	return [...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>/g)].map(([, id, inner]) => ({
+		id,
+		text: inner
+			.replace(/<a[^>]*class="anchor"[\s\S]*?<\/a>/, '')
+			.replace(/<[^>]*>/g, '')
+			.replace(/&#39;/g, "'")
+			.replace(/&quot;/g, '"')
+			.replace(/&amp;/g, '&')
+			.trim()
+	}));
+}
+
+export async function getAllPosts(lang: Lang = 'fr'): Promise<BlogPost[]> {
+	const posts = await Promise.all(
+		Object.entries(MODULES[lang])
+			.filter(([, mod]) => mod.metadata?.published)
+			.map(async ([path, mod]) => ({
+				...mod.metadata,
+				slug: slugOf(path),
+				kind: mod.metadata.kind ?? 'article',
+				readingTime: readingTime(await render(mod))
+			}))
+	);
 	return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
-async function importPostModule(lang: Lang, slug: string) {
-	if (lang === 'fr') return await import(`../../posts/fr/${slug}.md`);
-	return await import(`../../posts/en/${slug}.md`);
+export function postExists(slug: string, lang: Lang): boolean {
+	return !!MODULES[lang][pathOf(slug, lang)]?.metadata?.published;
 }
 
-export async function postExists(slug: string, lang: Lang): Promise<boolean> {
-	try {
-		const module = await importPostModule(lang, slug);
-		return !!(module as any).metadata?.published;
-	} catch {
-		return false;
-	}
-}
-
-export async function getPost(slug: string, lang: Lang = 'fr'): Promise<BlogPostWithContent | null> {
-	let module: any;
-	let resolvedLang = lang;
-
-	try {
-		module = await importPostModule(lang, slug);
-	} catch {
-		if (lang !== 'fr') {
-			try {
-				module = await importPostModule('fr', slug);
-				resolvedLang = 'fr';
-			} catch {
-				return null;
-			}
-		} else {
-			return null;
-		}
-	}
-
-	if (!module.metadata?.published) return null;
-
-	const Component = module.default;
-	let content = '';
-	try {
-		const { render } = await import('svelte/server');
-		const result = render(Component);
-		content = result.body;
-	} catch (renderError) {
-		console.error(`Erreur rendu Svelte 5 [${resolvedLang}/${slug}]:`, renderError);
-		content = '<p>Contenu non disponible</p>';
-	}
-
-	return {
+export async function getPostMeta(slug: string, lang: Lang) {
+	const mod = MODULES[lang][pathOf(slug, lang)];
+	if (!mod?.metadata?.published) return null;
+	const html = await render(mod);
+	const post: BlogPost = {
+		...mod.metadata,
 		slug,
-		...module.metadata,
-		content,
-		readingTime: calculateReadingTime(content)
+		kind: mod.metadata.kind ?? 'article',
+		readingTime: readingTime(html)
 	};
+	return { post, headings: extractHeadings(html) };
+}
+
+const RAW: Record<string, string> = import.meta.glob('/src/posts/*/*.md', {
+	query: '?raw',
+	import: 'default',
+	eager: true
+});
+
+/** Plain markdown version of a post, for AI assistants and the "copy as markdown" button. */
+export function getMarkdown(slug: string, lang: Lang): string | null {
+	const mod = MODULES[lang][pathOf(slug, lang)];
+	const raw = RAW[pathOf(slug, lang)];
+	if (!mod?.metadata?.published || raw === undefined) return null;
+
+	const { title, description, date, glossary } = mod.metadata;
+	const url = `https://lycia.dev/${lang}/blog/${slug}`;
+	const interactive = lang === 'fr' ? `*Démo interactive disponible sur ${url}*` : `*Interactive demo available at ${url}*`;
+	const body = raw
+		.replace(/^---[\s\S]*?\n---\n/, '')
+		.replace(/<script[\s\S]*?<\/script>\s*/g, '')
+		.replace(/<[A-Z][\w.]*[^>]*\/>/g, interactive)
+		.replace(/^# .*\n+/m, '')
+		.replace(/\]\(\//g, '](https://lycia.dev/')
+		.trim();
+
+	const lines = [`# ${plainTitle(title)}`, '', `> ${description}`, '', `${lang === 'fr' ? 'Par' : 'By'} Lycia Dufour, ${date}. ${url}`, '', body];
+	if (glossary && Object.keys(glossary).length) {
+		lines.push('', lang === 'fr' ? '## Glossaire' : '## Glossary', '');
+		for (const [term, def] of Object.entries(glossary)) lines.push(`- **${term}** : ${def}`);
+	}
+	return lines.join('\n') + '\n';
+}
+
+export function allPostEntries() {
+	return SUPPORTED_LANGS.flatMap((lang) =>
+		Object.entries(MODULES[lang])
+			.filter(([, mod]) => mod.metadata?.published)
+			.map(([path]) => ({ lang, slug: slugOf(path) }))
+	);
 }

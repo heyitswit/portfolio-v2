@@ -1,0 +1,8 @@
+[build]
+  command = "bun run build"
+  publish = "build"
+
+[build.environment]
+  # svelte.config.js imports TypeScript files, which needs Node's type stripping (22.18+)
+  NODE_VERSION = "22"
+

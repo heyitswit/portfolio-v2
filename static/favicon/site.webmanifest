@@ -1,1 +1,21 @@
-{"name":"Portfolio de Lycia Dufour","short_name":"Portfolio", "lang": "fr", "description": "Portfolio de Lycia Dufour, développeuse freelance.", "icons":[{"src":"/android-chrome-192x192.png","sizes":"192x192","type":"image/png"},{"src":"/android-chrome-512x512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#94b1f5","background_color":"#94b1f5","display":"standalone"}
+{
+	"name": "Lycia Dufour, développeuse fullstack",
+	"short_name": "Lycia Dufour",
+	"lang": "fr",
+	"description": "Développeuse fullstack freelance à Lille.",
+	"icons": [
+		{
+			"src": "/favicon/android-chrome-192x192.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "/favicon/android-chrome-512x512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		}
+	],
+	"theme_color": "#17171f",
+	"background_color": "#17171f",
+	"display": "standalone"
+}
