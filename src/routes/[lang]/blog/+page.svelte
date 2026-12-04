@@ -43,16 +43,6 @@
 	<link rel="alternate" type="application/rss+xml" title={title} href="/{data.lang}/blog/rss.xml" />
 </svelte:head>
 
-<<<<<<< Updated upstream
-<div class="min-h-screen bg-[#fcf8f0]">
-	<BlogNav
-		href="/"
-		label={data.lang === 'fr' ? 'Retour au portfolio' : 'Back to portfolio'}
-		lang={data.lang}
-		altHref={data.lang === 'fr' ? '/en/blog' : '/fr/blog'}
-	/>
-	<BlogHero lang={data.lang} />
-=======
 <main class="wrap">
 	<header class="head">
 		<div>
@@ -67,51 +57,37 @@
 			<a class="text-link rss" href="/{data.lang}/blog/rss.xml" data-sveltekit-reload><Rss size={16} strokeWidth={2.5} />{fr ? 'Flux RSS' : 'RSS feed'}</a>
 		</div>
 	</header>
->>>>>>> Stashed changes
 
-	<main class="max-w-6xl mx-auto px-5 py-16">
-		{#if data.posts.length === 0}
-			<div class="text-center py-20">
-				<div class="relative mx-auto w-32 h-32 mb-8">
-					<div class="w-32 h-32 bg-gradient-to-br from-blue-100 to-pink-100 rounded-full flex items-center justify-center shadow-lg">
-						<IconPencil class="w-16 h-16 text-[#8aa3ff]" />
-					</div>
-					<div class="absolute -top-2 -right-2 w-8 h-8 bg-[#FF88A4] rounded-full flex items-center justify-center shadow-md">
-						<span class="text-white font-bold text-sm">!</span>
-					</div>
-				</div>
-				<h2 class="text-3xl font-bold text-[#8aa3ff] mb-6 font-playwrite">
-					{data.lang === 'fr' ? 'Bientôt des articles !' : 'Coming soon!'}
-				</h2>
-				<p class="text-lg text-[#666] mb-8 max-w-md mx-auto leading-relaxed">
-					{#if data.lang === 'fr'}
-						Je prépare du contenu <strong class="text-[#8aa3ff]">passionnant</strong> pour vous. Revenez bientôt pour découvrir mes articles !
-					{:else}
-						I'm preparing <strong class="text-[#8aa3ff]">exciting</strong> content for you. Check back soon!
-					{/if}
-				</p>
-				<div class="flex flex-wrap justify-center gap-4">
-					<a href="/" class="inline-flex items-center gap-2 bg-[#8aa3ff] hover:bg-[#7290fd] text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105 shadow-lg">
-						{data.lang === 'fr' ? '← Voir mon portfolio' : '← View my portfolio'}
-					</a>
-					<a href="/#contact" class="inline-flex items-center gap-2 border-2 border-[#FF88A4] text-[#FF88A4] hover:bg-[#FF88A4] hover:text-white px-6 py-3 rounded-full font-semibold transition-all duration-300 hover:scale-105">
-						{data.lang === 'fr' ? 'Me contacter' : 'Contact me'}
-						<ArrowRight class="w-5 h-5" />
-					</a>
-				</div>
-			</div>
-		{:else}
-			<div class="mb-12">
-				<h2 class="text-3xl md:text-4xl font-bold text-[#8aa3ff] mb-4 font-playwrite text-center md:text-left">
-					{data.lang === 'fr' ? 'Articles récents' : 'Recent posts'}
-				</h2>
-				<p class="text-lg text-[#666] mb-12 text-center md:text-left max-w-2xl">
-					{#if data.lang === 'fr'}
-						Découvrez mes derniers articles sur le développement web, mes projets et mes réflexions techniques.
-					{:else}
-						My latest articles on web development, projects and technical insights.
-					{/if}
-				</p>
+	{#if data.notes.length}
+		<nav class="jump" aria-label="Sections">
+			<a href="#articles">Articles <span>{data.articles.length}</span></a>
+			<a href="#notes">Notes <span>{data.notes.length}</span></a>
+		</nav>
+	{/if}
+
+	<section id="articles">
+		<div class="sec-h">
+			<h2 class="section-title">Articles</h2>
+			<span>{fr ? 'Analyses longues, en français et en anglais' : 'In-depth write-ups'}</span>
+		</div>
+		<div class="grid two">
+			{#each articles as post (post.slug)}
+				<PostCard {post} lang={data.lang} />
+			{/each}
+		</div>
+		{#if !expanded.articles && data.articles.length > LIMIT.articles}
+			<button class="more" type="button" onclick={() => (expanded.articles = true)}>
+				<ChevronDown size={16} strokeWidth={2.5} />
+				{fr ? 'Tous les articles' : 'All articles'} ({data.articles.length})
+			</button>
+		{/if}
+	</section>
+
+	{#if data.notes.length}
+		<section id="notes">
+			<div class="sec-h">
+				<h2 class="section-title">Notes</h2>
+				<span>Courtes, en français</span>
 			</div>
 			<div class="grid three">
 				{#each notes as post (post.slug)}
