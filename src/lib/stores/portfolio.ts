@@ -40,7 +40,7 @@ export const portfolioData: PortfolioData = {
 			place: 'Genève',
 			period: 'sept. 2025 – févr. 2026',
 			description:
-				"Plateforme e-commerce B2B en SvelteKit. J'ai migré tout le code vers Svelte 5 et refait le design system interne. La boutique a continué à prendre des commandes pendant toute la migration."
+				"Place de marché de vente directe de viande, en SvelteKit. Des boucheries et des producteurs y vendent aux particuliers. J'ai migré tout le code vers Svelte 5 et refait le design system interne. Le site a continué à prendre des commandes pendant toute la migration."
 		},
 		{
 			id: 'seektrace',
@@ -64,7 +64,7 @@ export const portfolioData: PortfolioData = {
 			tag: '2026',
 			period: 'juin – nov. 2026',
 			description:
-				"Fenêtre, un outil de prise de rendez-vous synchronisé avec Google Agenda, écrit en Go et déployé avec Docker. Une plateforme de veille qui rassemble des informations de plusieurs sources et les résume avec des modèles d'IA.",
+				"Fenêtre, un outil de prise de rendez-vous synchronisé avec Google Agenda, écrit en SvelteKit avec PostgreSQL et déployé avec Docker. Une plateforme de veille qui rassemble des informations de plusieurs sources et les résume avec des modèles d'IA.",
 			link: 'https://fenetre.lycia.dev'
 		}
 	],
